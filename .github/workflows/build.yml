@@ -43,7 +43,7 @@ jobs:
           tar xzf spark-$SPARK_VERSION-bin-hadoop3.tgz
           mv spark-$SPARK_VERSION-bin-hadoop3 ~/spark
 
-      - run: ~/spark/sbin/start-thriftserver.sh ${{ matrix.hiveconf }} && sleep 20
+      - run: JAVA_HOME=$JAVA_HOME_21_X64 PATH=$JAVA_HOME_21_X64/bin:$PATH ~/spark/sbin/start-thriftserver.sh ${{ matrix.hiveconf }} && sleep 20
       - run: ~/spark/bin/beeline ${{ matrix.beeline }} -e 'CREATE DATABASE hexspace_test;'
       - run: bundle exec rake test
 
